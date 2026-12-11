@@ -6,6 +6,7 @@ using System.Diagnostics.Metrics;
 using System.Drawing;
 using System.Net;
 using System.Numerics;
+using System.Reflection.PortableExecutable;
 using System.Security.Cryptography;
 using System.Threading.Channels;
 using System.Timers;
@@ -80,111 +81,195 @@ namespace C50_GSat_OOP01
     //• UpdateDeliveryFee(decimal newFee) : updates the fee only when newFee is greater than 0. 
     //• PrintShipment() : prints all shipment information, including the estimated cost.
 
-    public struct Shipment
+    //public struct Shipment
+    //{
+    //    private string _trackingCode;
+    //    private string _description;
+    //    private double _weight;
+    //    private decimal _deliveryFee;
+
+    //    public string TrackingCode
+    //    {
+    //        get { return _trackingCode; }
+    //        private set
+    //        {
+    //            if (!string.IsNullOrWhiteSpace(value))
+    //            {
+    //                _trackingCode = value;
+    //            }
+    //        }
+    //    }
+
+    //    public string Description
+    //    {
+    //        get { return _description; }
+    //        set
+    //        {
+    //            if (!string.IsNullOrWhiteSpace(value))
+    //            {
+    //                _description = value;
+    //            }
+    //        }
+    //    }
+
+    //    public double Weight
+    //    {
+    //        get { return _weight; }
+    //        set
+    //        {
+    //            if (value > 0)
+    //            {
+    //                _weight = value;
+    //            }
+    //        }
+    //    }
+
+    //    public decimal DeliveryFee
+    //    {
+    //        get { return _deliveryFee; }
+    //        private set
+    //        {
+    //            if (value > 0)
+    //            {
+    //                _deliveryFee = value;
+    //            }
+    //        }
+    //    }
+
+    //    public DeliveryAddress Destination { get; set; }
+
+    //    public decimal EstimatedCost
+    //    {
+    //        get { return DeliveryFee + ((decimal)Weight * 5); }
+    //    }
+
+    //    public Shipment(string trackingCode)
+    //    {
+    //        _trackingCode = "DEFAULT-000";
+    //        _description = "Unknown";
+    //        _weight = 1;
+    //        _deliveryFee = 50;
+    //        Destination = new DeliveryAddress("Unknown", "Unknown", 0);
+
+    //        TrackingCode = trackingCode;
+    //    }
+
+    //    public Shipment(string trackingCode, string description, double weight, decimal deliveryFee, DeliveryAddress destination)
+    //    {
+    //        _trackingCode = "DEFAULT-000";
+    //        _description = "Unknown";
+    //        _weight = 1;
+    //        _deliveryFee = 50;
+    //        Destination = destination;
+
+    //        TrackingCode = trackingCode;
+    //        Description = description;
+    //        Weight = weight;
+    //        DeliveryFee = deliveryFee;
+    //    }
+
+    //    public void UpdateDeliveryFee(decimal newFee)
+    //    {
+    //        if (newFee > 0)
+    //        {
+    //            DeliveryFee = newFee;
+    //        }
+    //    }
+
+    //    public void PrintShipment()
+    //    {
+    //        Console.WriteLine($"---Tracking Code: {TrackingCode}");
+    //        Console.WriteLine($"Description: {Description}");
+    //        Console.WriteLine($"Weight: {Weight} KG");
+    //        Console.WriteLine($"Delivery Fee: {DeliveryFee} EGP");
+    //        Console.WriteLine($"Destination: {Destination.GetFullAddress()}");
+    //        Console.WriteLine($"Estimated Cost: {EstimatedCost} EGP");
+    //    }
+    //}
+    #endregion
+
+    #region Part02 Question 5
+    //    5. Create a DeliveryCenter struct
+    //Note : For this assignment, implement DeliveryCenter as a struct. In the next assignment, after
+    //learning Classes and Inheritance, you will refactor it into a class. 
+    //The DeliveryCenter struct should store up to 10 shipments using a private Shipment[] array.
+    //Add an integer indexer: 
+    //● Returns the shipment at the given position.
+    //● Allows replacing a shipment. 
+    //● If the index is invalid, the getter returns default. 
+    //● If the index is invalid while setting, do nothing.
+    //Add a string indexer: 
+    //● Returns the first shipment with the matching tracking code.
+    //● Returns default if no matching shipment is found.
+    //Add Method named AddShipment: 
+    //● Adds the shipment to the first available position. 
+    //● Returns true if the shipment was added successfully.
+    //● Returns false if the delivery center is full
+    public struct DeliveryCenter
     {
-        private string _trackingCode;
-        private string _description;
-        private double _weight;
-        private decimal _deliveryFee;
+        private Shipment[] _shipments;
+        private int _count;
 
-        public string TrackingCode
+        public DeliveryCenter(int capacity = 10)
         {
-            get { return _trackingCode; }
-            private set
-            {
-                if (!string.IsNullOrWhiteSpace(value))
-                {
-                    _trackingCode = value;
-                }
-            }
+            _shipments = new Shipment[capacity];
+            _count = 0;
         }
 
-        public string Description
+        public Shipment this[int index]
         {
-            get { return _description; }
+            get
+            {
+                if (_shipments != null && index >= 0 && index < _count)
+                {
+                    return _shipments[index];
+                }
+                return default;
+            }
             set
             {
-                if (!string.IsNullOrWhiteSpace(value))
+                if (_shipments != null && index >= 0 && index < _count)
                 {
-                    _description = value;
+                    _shipments[index] = value;
                 }
             }
         }
 
-        public double Weight
+        public Shipment this[string trackingCode]
         {
-            get { return _weight; }
-            set
+            get
             {
-                if (value > 0)
+                if (_shipments != null)
                 {
-                    _weight = value;
+                    for (int i = 0; i < _count; i++)
+                    {
+                        if (_shipments[i].TrackingCode == trackingCode)
+                        {
+                            return _shipments[i];
+                        }
+                    }
                 }
+                return default;
             }
         }
 
-        public decimal DeliveryFee
+        public bool AddShipment(Shipment shipment)
         {
-            get { return _deliveryFee; }
-            private set
+            if (_shipments == null)
             {
-                if (value > 0)
-                {
-                    _deliveryFee = value;
-                }
+                _shipments = new Shipment[10];
             }
-        }
 
-        public DeliveryAddress Destination { get; set; }
-
-        public decimal EstimatedCost
-        {
-            get { return DeliveryFee + ((decimal)Weight * 5); }
-        }
-
-        public Shipment(string trackingCode)
-        {
-            _trackingCode = "DEFAULT-000";
-            _description = "Unknown";
-            _weight = 1;
-            _deliveryFee = 50;
-            Destination = new DeliveryAddress("Unknown", "Unknown", 0);
-
-            TrackingCode = trackingCode;
-        }
-
-        public Shipment(string trackingCode, string description, double weight, decimal deliveryFee, DeliveryAddress destination)
-        {
-            _trackingCode = "DEFAULT-000";
-            _description = "Unknown";
-            _weight = 1;
-            _deliveryFee = 50;
-            Destination = destination;
-
-            TrackingCode = trackingCode;
-            Description = description;
-            Weight = weight;
-            DeliveryFee = deliveryFee;
-        }
-
-        public void UpdateDeliveryFee(decimal newFee)
-        {
-            if (newFee > 0)
+            if (_count < _shipments.Length)
             {
-                DeliveryFee = newFee;
+                _shipments[_count] = shipment;
+                _count++;
+                return true;
             }
-        }
-
-        public void PrintShipment()
-        {
-            Console.WriteLine($"---Tracking Code: {TrackingCode}");
-            Console.WriteLine($"Description: {Description}");
-            Console.WriteLine($"Weight: {Weight} KG");
-            Console.WriteLine($"Delivery Fee: {DeliveryFee} EGP");
-            Console.WriteLine($"Destination: {Destination.GetFullAddress()}");
-            Console.WriteLine($"Estimated Cost: {EstimatedCost} EGP");
+            return false;
         }
     }
+
     #endregion
 
     internal class Program
