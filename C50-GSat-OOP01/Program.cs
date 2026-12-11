@@ -28,24 +28,24 @@ namespace C50_GSat_OOP01
     //• A GetFullAddress() method that returns the complete address as one string. 
     //Create one DeliveryAddress value, copy it into a second variable, modify the copy, and print both values to prove that
     //the original did not change.
-    //public struct DeliveryAddress
-    //{
-    //    public string City;
-    //    public string Street;
-    //    public int BuildingNumber;
+    public struct DeliveryAddress
+    {
+        public string City;
+        public string Street;
+        public int BuildingNumber;
 
-    //    public DeliveryAddress(string city, string street, int buildingNumber)
-    //    {
-    //        City = city;
-    //        Street = street;
-    //        BuildingNumber = buildingNumber;
-    //    }
+        public DeliveryAddress(string city, string street, int buildingNumber)
+        {
+            City = city;
+            Street = street;
+            BuildingNumber = buildingNumber;
+        }
 
-    //    public string GetFullAddress()
-    //    {
-    //        return $"{BuildingNumber} {Street}, {City}";
-    //    }
-    //}
+        public string GetFullAddress()
+        {
+            return $"{BuildingNumber} {Street}, {City}";
+        }
+    }
     #endregion
 
     #region Part02 Question 2,3,4
@@ -81,111 +81,111 @@ namespace C50_GSat_OOP01
     //• UpdateDeliveryFee(decimal newFee) : updates the fee only when newFee is greater than 0. 
     //• PrintShipment() : prints all shipment information, including the estimated cost.
 
-    //public struct Shipment
-    //{
-    //    private string _trackingCode;
-    //    private string _description;
-    //    private double _weight;
-    //    private decimal _deliveryFee;
+    public struct Shipment
+    {
+        private string _trackingCode;
+        private string _description;
+        private double _weight;
+        private decimal _deliveryFee;
 
-    //    public string TrackingCode
-    //    {
-    //        get { return _trackingCode; }
-    //        private set
-    //        {
-    //            if (!string.IsNullOrWhiteSpace(value))
-    //            {
-    //                _trackingCode = value;
-    //            }
-    //        }
-    //    }
+        public string TrackingCode
+        {
+            get { return _trackingCode; }
+            private set
+            {
+                if (!string.IsNullOrWhiteSpace(value))
+                {
+                    _trackingCode = value;
+                }
+            }
+        }
 
-    //    public string Description
-    //    {
-    //        get { return _description; }
-    //        set
-    //        {
-    //            if (!string.IsNullOrWhiteSpace(value))
-    //            {
-    //                _description = value;
-    //            }
-    //        }
-    //    }
+        public string Description
+        {
+            get { return _description; }
+            set
+            {
+                if (!string.IsNullOrWhiteSpace(value))
+                {
+                    _description = value;
+                }
+            }
+        }
 
-    //    public double Weight
-    //    {
-    //        get { return _weight; }
-    //        set
-    //        {
-    //            if (value > 0)
-    //            {
-    //                _weight = value;
-    //            }
-    //        }
-    //    }
+        public double Weight
+        {
+            get { return _weight; }
+            set
+            {
+                if (value > 0)
+                {
+                    _weight = value;
+                }
+            }
+        }
 
-    //    public decimal DeliveryFee
-    //    {
-    //        get { return _deliveryFee; }
-    //        private set
-    //        {
-    //            if (value > 0)
-    //            {
-    //                _deliveryFee = value;
-    //            }
-    //        }
-    //    }
+        public decimal DeliveryFee
+        {
+            get { return _deliveryFee; }
+            private set
+            {
+                if (value > 0)
+                {
+                    _deliveryFee = value;
+                }
+            }
+        }
 
-    //    public DeliveryAddress Destination { get; set; }
+        public DeliveryAddress Destination { get; set; }
 
-    //    public decimal EstimatedCost
-    //    {
-    //        get { return DeliveryFee + ((decimal)Weight * 5); }
-    //    }
+        public decimal EstimatedCost
+        {
+            get { return DeliveryFee + ((decimal)Weight * 5); }
+        }
 
-    //    public Shipment(string trackingCode)
-    //    {
-    //        _trackingCode = "DEFAULT-000";
-    //        _description = "Unknown";
-    //        _weight = 1;
-    //        _deliveryFee = 50;
-    //        Destination = new DeliveryAddress("Unknown", "Unknown", 0);
+        public Shipment(string trackingCode)
+        {
+            _trackingCode = "DEFAULT-000";
+            _description = "Unknown";
+            _weight = 1;
+            _deliveryFee = 50;
+            Destination = new DeliveryAddress("Unknown", "Unknown", 0);
 
-    //        TrackingCode = trackingCode;
-    //    }
+            TrackingCode = trackingCode;
+        }
 
-    //    public Shipment(string trackingCode, string description, double weight, decimal deliveryFee, DeliveryAddress destination)
-    //    {
-    //        _trackingCode = "DEFAULT-000";
-    //        _description = "Unknown";
-    //        _weight = 1;
-    //        _deliveryFee = 50;
-    //        Destination = destination;
+        public Shipment(string trackingCode, string description, double weight, decimal deliveryFee, DeliveryAddress destination)
+        {
+            _trackingCode = "DEFAULT-000";
+            _description = "Unknown";
+            _weight = 1;
+            _deliveryFee = 50;
+            Destination = destination;
 
-    //        TrackingCode = trackingCode;
-    //        Description = description;
-    //        Weight = weight;
-    //        DeliveryFee = deliveryFee;
-    //    }
+            TrackingCode = trackingCode;
+            Description = description;
+            Weight = weight;
+            DeliveryFee = deliveryFee;
+        }
 
-    //    public void UpdateDeliveryFee(decimal newFee)
-    //    {
-    //        if (newFee > 0)
-    //        {
-    //            DeliveryFee = newFee;
-    //        }
-    //    }
+        public void UpdateDeliveryFee(decimal newFee)
+        {
+            if (newFee > 0)
+            {
+                DeliveryFee = newFee;
+            }
+        }
 
-    //    public void PrintShipment()
-    //    {
-    //        Console.WriteLine($"---Tracking Code: {TrackingCode}");
-    //        Console.WriteLine($"Description: {Description}");
-    //        Console.WriteLine($"Weight: {Weight} KG");
-    //        Console.WriteLine($"Delivery Fee: {DeliveryFee} EGP");
-    //        Console.WriteLine($"Destination: {Destination.GetFullAddress()}");
-    //        Console.WriteLine($"Estimated Cost: {EstimatedCost} EGP");
-    //    }
-    //}
+        public void PrintShipment()
+        {
+            Console.WriteLine($"---Tracking Code: {TrackingCode}");
+            Console.WriteLine($"Description: {Description}");
+            Console.WriteLine($"Weight: {Weight} KG");
+            Console.WriteLine($"Delivery Fee: {DeliveryFee} EGP");
+            Console.WriteLine($"Destination: {Destination.GetFullAddress()}");
+            Console.WriteLine($"Estimated Cost: {EstimatedCost} EGP");
+        }
+    }
     #endregion
 
     #region Part02 Question 5
@@ -272,6 +272,8 @@ namespace C50_GSat_OOP01
 
     #endregion
 
+   
+
     internal class Program
     {
         static void Main(string[] args)
@@ -297,6 +299,88 @@ namespace C50_GSat_OOP01
 
             //Private fields hide the data, and public properties work as a gate to validate the input
             //before saving it(e.g., making sure weight > 0) or make some fields read-only.
+            #endregion
+
+            #region Part02 Question 6
+            //    6. In Main, build a Console Application that does the following: 
+            //a) a.Create a DeliveryCenter.
+            //b) b.Read data for three shipments from the user.
+            //c) c.Create each Shipment and add it to the DeliveryCenter.
+            //d) d.Print the three shipments using the integer indexer.
+            //e) e.Ask the user to enter a tracking code.
+            //f) f.Search for the shipment using the string indexer.
+            //g) g.Print the shipment if found; otherwise print:Shipment not found.
+            //h) Demonstrate the DeliveryAddress struct copy behavior.
+
+            DeliveryCenter center = new DeliveryCenter(10);
+
+            for (int i = 1; i <= 3; i++)
+            {
+                Console.WriteLine($"\nEnter Shipment {i} Data");
+
+                Console.Write("Tracking Code: ");
+                string? code = Console.ReadLine();
+
+                Console.Write("Description: ");
+                string? desc = Console.ReadLine();
+
+                Console.Write("Weight: ");
+                double weight = double.Parse(Console.ReadLine());
+
+                Console.Write("Delivery Fee: ");
+                decimal fee = decimal.Parse(Console.ReadLine());
+
+                Console.Write("City: ");
+                string? city = Console.ReadLine();
+
+                Console.Write("Street: ");
+                string? street = Console.ReadLine();
+
+                Console.Write("Building Number: ");
+                int buildingNum = int.Parse(Console.ReadLine());
+
+                DeliveryAddress address = new DeliveryAddress(city, street, buildingNum);
+                Shipment newShipment = new Shipment(code, desc, weight, fee, address);
+
+                if (center.AddShipment(newShipment))
+                {
+                    Console.WriteLine("Shipment added successfully.");
+                }
+                else
+                {
+                    Console.WriteLine("Delivery center is full!");
+                }
+            }
+
+            Console.WriteLine("\n--- All Shipments ---");
+            for (int i = 0; i < 3; i++)
+            {
+                center[i].PrintShipment();
+                Console.WriteLine();
+            }
+
+            Console.Write("Enter a tracking code to search: ");
+            string searchCode = Console.ReadLine();
+
+            Shipment foundShipment = center[searchCode];
+            if (!string.IsNullOrEmpty(foundShipment.TrackingCode))
+            {
+                Console.WriteLine($"Shipment found: {foundShipment.TrackingCode} - {foundShipment.Description}");
+            }
+            else
+            {
+                Console.WriteLine("Shipment not found.");
+            }
+
+            Console.WriteLine("\n--- Struct Copy Test ---");
+            DeliveryAddress originalAddress = new DeliveryAddress("Cairo", "Tahrir Street", 15);
+            DeliveryAddress copiedAddress = originalAddress;
+
+            copiedAddress.BuildingNumber = 20;
+            copiedAddress.Street = "Makram Ebeid Street";
+
+            Console.WriteLine($"Original Address: {originalAddress.GetFullAddress()}");
+            Console.WriteLine($"Copied Address: {copiedAddress.GetFullAddress()}");
             #endregion
 
 
